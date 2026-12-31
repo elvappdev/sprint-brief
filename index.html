@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Sprint Brief | Team dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f32;background:#f6f7f3;font:14px/1.45 "Segoe UI",Arial,sans-serif;--green:#106356;--line:#dee5df;--sub:#59706f}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select,textarea,.card,dialog{border:1px solid var(--line);background:white;border-radius:9px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;font-weight:600;white-space:nowrap}
+button:hover{background:#eef3ee}button:focus-visible,select:focus-visible,a:focus-visible,input:focus,textarea:focus{outline:3px solid #76cabc}button:disabled{opacity:.35;cursor:default}
+.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#0c483f}.plain{background:none;border-color:transparent;padding:6px}.row,.bar{display:flex;align-items:center;gap:12px}.bar{justify-content:space-between}.wrap{width:min(1100px,93%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header .wrap{height:72px}
+.brand{letter-spacing:-.8px;font-weight:720;font-size:21px;gap:9px}.mark{width:33px;height:33px;background:#115e52;border-radius:10px;display:flex;align-items:end;justify-content:center;padding:8px;gap:3px}.mark i{background:#c8f38a;width:4px;border-radius:1px;height:100%;transform:skew(-14deg)}.mark i:nth-child(2){height:69%}.mark i:last-child{height:37%}
+small,.muted{font-size:13px;color:var(--sub)}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px;line-height:1.15;overflow-wrap:anywhere}h2{font-size:18px;letter-spacing:-.45px}.intro{margin:32px 0 22px;flex-wrap:wrap}.kicker{font-size:11px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;margin-bottom:9px;color:var(--green)}
+.top{display:grid;grid-template-columns:32% 1fr;gap:18px}.card{border-radius:17px;padding:23px 25px;min-width:0}.pulse{background:#123e3b;color:#f6fffa;border:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pulse .kicker,.pulse small{color:#bcd6cd;margin:0}.big{font-size:51px;line-height:1.2;letter-spacing:-2px;font-weight:620}.big span{font-size:24px}.metric{align-items:baseline;gap:14px}.meter{display:flex;gap:3px;border-radius:7px;overflow:hidden;background:#315852}.meter span{height:9px}.stats{border-top:1px solid #ffffff2b;padding-top:14px;display:flex;justify-content:space-between}.stats b{font-size:21px;display:block}.stats b:before,.key:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin:0 7px 3px 0}
+.legend{font-size:12px;gap:16px;color:var(--sub)}.key:before{margin-bottom:1px}.plan:before{content:"";display:inline-block;width:18px;border-top:2px dashed #aebbb7;margin:0 5px 3px 0}
+#chart{width:100%;height:168px;display:block;margin:9px 0 2px}.strip{background:#fff0dd;color:#84491a;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600}.ok{background:#e0f3e6;color:#146147}
+.tasks{margin-top:18px;padding:0;overflow:hidden}.tools{padding:19px 24px;flex-wrap:wrap}.tools select{padding:8px;font-size:13px}.counter{color:var(--sub);font-weight:400;font-size:14px;margin-left:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 18% 110px 144px;align-items:center;padding:12px 25px;gap:8px;border-top:1px solid #e8ece8}.columns{background:#f8faf7;font-size:11px;text-transform:uppercase;font-weight:650;letter-spacing:1px;color:var(--sub);padding-block:9px}
+.task{display:block;background:none;border:none;text-align:left;padding:0;white-space:normal;overflow-wrap:anywhere;font-weight:600}.task:hover{background:none;color:var(--green);text-decoration:underline}.reason{font-size:12px;color:#984126;overflow-wrap:anywhere;margin-top:3px}.owner{gap:8px;font-size:13px;overflow-wrap:anywhere;min-width:0}.avatar{background:#e6edf9;color:#364f7a;min-width:29px;height:29px;border-radius:50%;text-align:center;line-height:29px;font-size:11px;font-weight:700}
+.state{border:1px solid transparent;font-size:13px;border-radius:8px;padding:6px 9px;font-weight:600;max-width:100%}.s0{background:#edf0ef;color:#49605e}.s1{background:#e5eefb;color:#26518b}.s2{background:#ffeae1;color:#a03c20}.s3{background:#def4e8;color:#166247}
+footer{margin:14px 0 36px;flex-wrap:wrap}footer button{color:var(--green);font-size:13px}dialog{width:min(470px,94%);padding:25px;border:none;border-radius:18px;box-shadow:0 18px 80px #142d3130}dialog::backdrop{background:#102f37a1}
+label{font-size:13px;font-weight:600;display:block;flex:1;margin-top:15px}input,textarea,dialog select{width:100%;padding:10px;margin-top:6px;font-size:15px;font-weight:400}textarea{resize:vertical;line-height:1.55}.actions{margin-top:21px;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.danger{margin-right:auto;color:#9e3428}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:#183e3a;color:white;width:max-content;max-width:90%}#toast:empty,[hidden]{display:none!important}
+@media(max-width:790px){.top{grid-template-columns:1fr}.pulse{gap:11px}.card:not(.tasks){padding:18px}.grid{grid-template-columns:1fr 18% 104px 120px;padding-inline:15px}.avatar,#saved{display:none}.tools{padding:15px}.intro{margin-top:21px}}
+@media(max-width:555px){.grid{grid-template-columns:1fr 54px 114px;gap:10px}.grid>div:first-child{grid-column:1/-1}.columns{display:none}.points:after{content:" pts"}.legend{gap:7px}.brand{font-size:19px}.actions button,button{padding:8px 10px}.intro>.row:last-child{width:100%;justify-content:space-between}.tools .row{width:100%;justify-content:space-between}.card h2{font-size:16px}.strip{font-size:11px}.key:before{margin-right:4px}footer{gap:4px!important}}
+</style></head>
+<body><header><div class="wrap bar"><div class="brand row"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>Sprint Brief</div><div class="row"><small id="saved"></small><button id="fresh">+ New sprint</button></div></div></header>
+<main class="wrap">
+<section class="bar intro"><div><div id="mode" class="kicker"></div><div class="row"><h1 id="name"></h1><button class="plain" id="edit" aria-label="Edit sprint" title="Edit sprint"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#54706a" stroke-width="2"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div></div>
+<div class="row"><button id="day"></button><button class="primary" id="report">Team update <span aria-hidden="true">↗</span></button></div></section>
+<div class="top"><section class="card pulse"><div class="kicker">Sprint progress</div><div class="row metric"><div class="big" id="pct"></div><small id="score"></small></div><div class="meter" id="meter"></div><div class="stats" id="stats"></div></section>
+<section class="card"><div class="bar"><h2>Burndown</h2><div class="row legend"><span class="key" style="--c:#137666">Remaining</span><span class="plan">Ideal</span></div></div>
+<svg role="img" id="chart"></svg><div class="bar"><small id="remaining"></small><span id="pace" class="strip"></span></div></section></div>
+<section class="card tasks"><div class="bar tools"><h2>Sprint backlog <span id="count" class="counter"></span></h2><div class="row"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option></select><button id="add" class="primary">+ Add task</button></div></div>
+<div class="grid columns"><div>Task</div><div>Owner</div><div>Story points</div><div>Status</div></div><div id="list"></div></section>
+<footer class="bar"><small>Click a task to edit it. Data stays in this browser.</small><div class="row"><button id="load" class="plain">Import</button><button id="save" class="plain">Export JSON ↓</button><input hidden id="file" type="file" accept=".json"></div></footer></main>
+<dialog id="modal"><form id="form"><h2 id="caption"></h2><div id="fields"></div><div class="actions"><button type="button" class="danger" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button type="submit" class="primary" id="submit">Save</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script id="core">
+const states=['To do','In progress','Blocked','Done'];
+function valid(s){
+ const num=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
+ const str=(t,max)=>typeof t==='string'&&t.trim().length>0&&t.length<=max;
+ return !!s&&str(s.name,64)&&num(s.days,30)&&num(s.day,s.days)&&Array.isArray(s.tasks)&&s.tasks.length<=500&&
+ s.tasks.every(t=>t&&str(t.title,120)&&str(t.owner,36)&&num(t.points,100)&&states.includes(t.status)&&
+ (t.status!=='Done'||num(t.done,s.day))&&(t.status!=='Blocked'||str(t.reason,150)));
+}
+function metrics(s){
+ const sum=tasks=>tasks.reduce((n,t)=>n+t.points,0);
+ const total=sum(s.tasks),groups=states.map(st=>s.tasks.filter(t=>t.status===st));
+ const left=Array.from({length:s.day+1},(_,d)=>total-sum(groups[3].filter(t=>t.done<=d)));
+ const open=left.at(-1),completed=total-open;
+ return {total,left,open,completed,percent:total?Math.min(open?99:100,Math.round(100*completed/total)):0,counts:groups.map(g=>g.length),weights:groups.map(sum),delta:Math.round((open-total*(1-s.day/s.days))*10)/10};
+}
+function update(s){
+ const m=metrics(s);
+ const items=i=>s.tasks.filter(t=>t.status===states[i]).map(t=>'- '+t.title+' ('+t.owner+')'+(i===2?' — '+t.reason:'')).join('\n')||'None';
+ return [s.name+' | Day '+s.day+' of '+s.days,m.completed+'/'+m.total+' points complete ('+m.percent+'%). '+m.open+' points remaining.', 'Blockers ('+m.counts[2]+')\n'+items(2),'In progress\n'+items(1),'To do\n'+items(0),'Completed\n'+items(3)].join('\n\n');
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),key='sprint-brief.v1';
+const sample={name:'Checkout refresh',demo:true,day:7,days:10,tasks:[
+ ['Verify payment retries','Maya',5,2,0,'Waiting for sandbox access'],
+ ['Simplify address entry','Alex',5,1],['Review mobile error states','Sam',3,1],['Publish release notes','Alex',2,0],
+ ['Add guest checkout','Maya',8,3,2],['Validate promo codes','Sam',3,3,3],['Update order summary','Alex',5,3,5],['Test confirmation emails','Sam',3,3,6],['Add receipt preview','Maya',3,3,7]
+].map(([title,owner,points,i,done,reason])=>({title,owner,points,status:states[i],done,reason}))};
+let data=sample,timer;
+try{const last=JSON.parse(localStorage.getItem(key));if(valid(last))data=last}catch{}
+const say=t=>{clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',2900)};
+const options=states.map(x=>'<option>'+x+'</option>').join('');
+$('filter').insertAdjacentHTML('beforeend',options);
+function chart(){
+ const m=metrics(data),svg=$('chart'),w=Math.max(230,svg.clientWidth),x=d=>34+(w-50)*d/data.days,y=n=>140-122*n/(m.total||1);
+ const points=m.left.map((n,d)=>x(d)+','+y(n)).join(' ');
+ const line=(a,b,c,d,color,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" '+extra+'/>';
+ const label=(a,b,t)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="11" fill="#637874">'+t+'</text>';
+ let h='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#54ba9f" stop-opacity=".33"/><stop offset="1" stop-color="#54ba9f" stop-opacity=".03"/></linearGradient></defs>';
+ for(let n of new Set([0,1,2,3,4].map(i=>Math.round(i*m.total/4))))h+=line(34,y(n),w-16,y(n),'#e7ede8')+label(14,y(n)+4,n);
+ const step=Math.ceil(data.days*32/(w-50));
+ for(let i=0;i<=data.days;i++)if(i===data.days||i===0||i%step===0&&data.days-i>=step)h+=label(x(i),161,'D'+i);
+ if(m.total)h+='<polygon points="34,140 '+points+' '+x(data.day)+',140" fill="url(#fade)"/>'+line(34,18,w-16,140,'#93a7a2','stroke-width="2" stroke-dasharray="5 5"')+'<polyline fill="none" stroke="#107563" stroke-linejoin="round" stroke-width="3" points="'+points+'"/>'+m.left.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===data.day?5:3.5)+'" fill="#0b7361" stroke="white" stroke-width="1.5"><title>Day '+i+': '+v+' points left</title></circle>').join('');
+ svg.innerHTML=h;svg.setAttribute('aria-label','Points remaining each day from day zero: '+m.left.join(', '));
+}
+function render(){
+ const m=metrics(data);
+ try{localStorage.setItem(key,JSON.stringify(data));$('saved').textContent='✓ Saved locally'}catch{$('saved').textContent='Session only';say('Storage unavailable. Export to keep your work.')}
+ $('mode').textContent=data.demo?'Demo sprint':'Current sprint';
+ $('name').textContent=data.name;$('day').textContent='Day '+data.day+' of '+data.days+'  ▾';
+ $('pct').innerHTML=m.percent+'<span>%</span>';$('score').textContent=m.completed+' of '+m.total+' points done';
+ const colors=['#76938f','#85c6ff','#ffac82','#c0ef85'];
+ $('stats').innerHTML=[3,1,2,0].map(i=>'<div><b style="--c:'+colors[i]+'">'+m.counts[i]+'</b><small>'+states[i]+'</small></div>').join('');
+ $('meter').innerHTML=[3,1,2,0].filter(i=>m.weights[i]).map(i=>'<span style="flex:'+m.weights[i]+';background:'+colors[i]+'"></span>').join('')||'<span></span>';
+ $('remaining').textContent=m.open+' points left';
+ $('pace').textContent=!m.total?'No scope yet':!m.open?'Complete':!m.delta?'On pace':Math.abs(m.delta)+' pts '+(m.delta>0?'behind':'ahead of')+' ideal';
+ $('pace').className='strip'+(m.delta<=0?' ok':'');chart();rows();
+}
+function rows(){
+ const list=$('list');list.replaceChildren();let count=0;
+ data.tasks.forEach((t,i)=>{
+  if($('filter').value!=='all'&&$('filter').value!==t.status)return;
+  count++;
+  const r=document.createElement('div');r.className='grid';r.innerHTML='<div><button class="task"></button><div class="reason"></div></div><div class="owner row"><span class="avatar"></span><span></span></div><div class="points"></div><select>'+options+'</select>';
+  const q=s=>r.querySelector(s),sel=q('select');
+  q('button').textContent=t.title;q('button').onclick=()=>task(i);
+  q('.reason').textContent=t.status==='Blocked'?t.reason:'';
+  q('.avatar').textContent=t.owner.split(/\s+/).slice(0,2).map(a=>a[0]).join('').toUpperCase();
+  q('.owner span:last-child').textContent=t.owner;q('.points').textContent=t.points;
+  sel.className='state s'+states.indexOf(t.status);sel.value=t.status;sel.setAttribute('aria-label','Status for '+t.title);
+  sel.onchange=()=>{const st=sel.value;if(st==='Blocked'){sel.value=t.status;task(i,st);return}
+   t.status=st;t.done=st==='Done'?data.day:0;t.reason='';render()};
+  list.append(r);
+ });
+ $('count').textContent=count;if(!count)list.innerHTML='<div class="card muted">No tasks here yet. Add a task or change the filter.</div>';
+}
+function dialog(caption,html,action,submit='Save'){
+ $('caption').textContent=caption;$('fields').innerHTML=html;$('submit').textContent=submit;
+ $('remove').hidden=true;$('cancel').textContent='Cancel';
+ $('form').onsubmit=e=>{e.preventDefault();action()};$('modal').showModal();
+}
+const finish=()=>{$('modal').close();render()};
+$('cancel').onclick=()=>$('modal').close();
+function task(i,override){
+ let t=data.tasks[i];
+ if(!t&&data.tasks.length>=500)return say('Maximum 500 tasks per sprint.');
+ dialog(t?'Edit task':'Add task','<label>Task<input required id="title" maxlength="120"></label><div class="row"><label>Owner<input required id="owner" maxlength="36"></label><label>Story points<input type="number" id="points" min="1" max="100" required></label></div><label>Status<select id="status">'+options+'</select></label><label id="why">What is blocking this task?<input id="reason" maxlength="150"></label><label id="when">Completed on day<input id="done" type="number" min="1" max="'+data.day+'"></label>',()=>{
+  const st=$('status').value,obj={title:$('title').value.trim(),owner:$('owner').value.trim(),points:+$('points').value,status:st,done:st==='Done'?+$('done').value:0,reason:st==='Blocked'?$('reason').value.trim():''};
+  if(!obj.title||!obj.owner||st==='Blocked'&&!obj.reason)return;
+  if(t)data.tasks[i]=obj;else{data.tasks.push(obj);$('filter').value='all'}finish();
+ });
+ $('title').value=t?.title||'';$('owner').value=t?.owner||'';$('points').value=t?.points||3;
+ $('status').value=override||t?.status||'To do';$('reason').value=t?.reason||'';$('done').value=t?.done||data.day;
+ $('status').onchange=()=>{for(let [id,st] of [['done','Done'],['reason','Blocked']]){$(id).required=$('status').value===st;$(id).disabled=!$(id).required;$(id).parentElement.hidden=$(id).disabled}};$('status').onchange();
+ $('remove').hidden=!t;$('remove').onclick=()=>{if(confirm('Delete this task?')){data.tasks.splice(i,1);finish()}};
+ $(override?'reason':'title').focus();
+}
+function sprint(fresh){
+ const min=fresh?1:Math.max(1,...data.tasks.filter(t=>t.status==='Done').map(t=>t.done));
+ dialog(fresh?'New sprint':'Edit sprint','<label>Sprint name<input id="sname" maxlength="64" required></label><div class="row"><label>Current day<input id="today" type="number" required min="'+min+'" max="30"></label><label>Total days<input id="length" type="number" required min="1" max="30"></label></div><p class="muted" style="margin-top:15px">'+(fresh?'Replaces the current sprint. Export it first if you want to keep a copy.':'Move the day forward manually. It cannot precede a completed task.')+'</p>',()=>{
+ const s={name:$('sname').value.trim(),days:+$('length').value,day:+$('today').value,tasks:fresh?[]:data.tasks,demo:!fresh&&data.demo};
+ if(!valid(s)){$('today').setCustomValidity('Check the sprint name and day range.');$('today').reportValidity();return}
+ data=s;$('filter').value='all';finish()},fresh?'Start sprint':'Save');
+ $('fields').oninput=()=>$('today')?.setCustomValidity('');
+ $('sname').value=fresh?'':data.name;$('today').value=fresh?1:data.day;$('length').value=fresh?10:data.days;
+}
+$('report').onclick=()=>{
+ dialog('Team update','<textarea readonly id="brief" rows="13" aria-label="Team update"></textarea>',async()=>{
+ const box=$('brief');box.select();try{await navigator.clipboard.writeText(box.value);$('modal').close();say('Update copied')}catch{$('caption').textContent='Text selected. Press Ctrl+C or ⌘C.'}},'Copy update');
+ $('brief').value=update(data);$('cancel').textContent='Close';
+};
+$('edit').onclick=$('day').onclick=()=>sprint(false);$('fresh').onclick=()=>sprint(true);$('add').onclick=()=>task(-1);$('filter').onchange=rows;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sprint-day-'+data.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.target.value='';try{if(file.size>1000000)throw Error();let s=JSON.parse(await file.text());if(!valid(s))throw Error();if(confirm('Replace this sprint with the imported sprint?')){data=s;$('filter').value='all';render()}}catch{say('Invalid sprint file. Use a Sprint Brief JSON export.')}};
+window.addEventListener('resize',chart);render();
+</script></body></html>
